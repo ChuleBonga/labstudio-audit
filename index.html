@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Founder's Prompt Audit — Lab Studio</title>
+  <meta name="description" content="Paste your business type and one AI prompt you use. Get a free, personalized prompt-maturity audit + 3 pack prompts that fix your gaps. From Lab Studio." />
+
+  <!-- Whop tracking pixel (do NOT edit the business id) -->
+  <script async src="https://whop.com/pixel.js" data-business="biz_mq2nWbR4AjIBlZ"></script>
+
+  <style>
+    :root { --bg:#0b0b0f; --card:#16161d; --accent:#7c5cff; --accent2:#22d3ee; --text:#f4f4f8; --muted:#a0a0b0; --ok:#34d399; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:780px; margin:0 auto; padding:44px 20px 80px; }
+    .hero { text-align:center; }
+    h1 { font-size:2.3rem; margin:0 0 8px; background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .sub { color:var(--muted); font-size:1.05rem; margin-bottom:26px; }
+    .card { background:var(--card); border:1px solid #26262f; border-radius:16px; padding:26px; margin:22px 0; }
+    label { display:block; font-weight:600; margin-bottom:6px; }
+    input, textarea { width:100%; padding:13px; border-radius:10px; border:1px solid #33333f; background:#0f0f15; color:var(--text); font-size:1rem; font-family:inherit; }
+    textarea { min-height:110px; resize:vertical; }
+    button { cursor:pointer; border:0; border-radius:10px; font-weight:700; font-size:1rem; padding:14px 22px; }
+    .btn-primary { width:100%; margin-top:14px; background:linear-gradient(90deg,var(--accent),var(--accent2)); color:#fff; }
+    .badge { display:inline-block; background:#1f1f29; border:1px solid #33333f; border-radius:999px; padding:4px 12px; font-size:.8rem; color:var(--muted); }
+    .note { font-size:.85rem; color:var(--muted); margin-top:10px; }
+    .hidden { display:none; }
+    .result-head { display:flex; align-items:center; gap:22px; }
+    .ring { --p:0; width:120px; height:120px; border-radius:50%; flex:0 0 auto;
+      background:conic-gradient(var(--accent) calc(var(--p)*1%), #26262f 0); display:grid; place-items:center; }
+    .ring span { width:92px; height:92px; border-radius:50%; background:var(--card); display:grid; place-items:center; font-size:1.9rem; font-weight:800; }
+    .tier { font-size:1.5rem; font-weight:800; }
+    .tier small { display:block; color:var(--muted); font-weight:500; font-size:.9rem; }
+    h3 { margin:22px 0 10px; font-size:1.1rem; }
+    .gap { border-left:3px solid var(--accent); padding:6px 0 6px 14px; margin:10px 0; }
+    .fixer { background:#0f0f15; border:1px solid #2a2a36; border-radius:10px; padding:12px 14px; margin:8px 0; }
+    .fixer b { color:var(--accent2); }
+    .cta-row { display:flex; gap:14px; flex-wrap:wrap; margin-top:18px; }
+    .cta { flex:1; min-width:200px; text-align:center; text-decoration:none; padding:15px; border-radius:12px; font-weight:700; }
+    .cta-whop { background:var(--accent); color:#fff; }
+    .cta-img { background:transparent; border:1px solid var(--accent2); color:var(--accent2); }
+    footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:36px; }
+    a { color:var(--accent2); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <span class="badge">Lab Studio · AI Prompt Packs</span>
+      <h1>Founder's Prompt Audit</h1>
+      <p class="sub">Paste your business type and one AI prompt you actually use. We'll score your prompt maturity, name 3 gaps, and show you 3 pack prompts that fix them.</p>
+    </div>
+
+    <div class="card" id="formCard">
+      <label for="biz">What kind of business is this?</label>
+      <input id="biz" type="text" placeholder="e.g. DTC skincare brand, B2B SaaS, local gym" />
+      <label for="prompt" style="margin-top:14px;">Paste one prompt you use</label>
+      <textarea id="prompt" placeholder="e.g. Write me a social media post about my new product"></textarea>
+      <button class="btn-primary" id="runBtn">Run my free audit →</button>
+      <p class="note">Free, instant, no email required. Your input is sent to our team via Slack so we can keep improving the pack.</p>
+    </div>
+
+    <div class="card hidden" id="resultCard"></div>
+
+    <footer>
+      © Lab Studio · Built $0 · <a href="https://github.com/ChuleBonga/labstudio-audit">GitHub</a>
+    </footer>
+  </div>
+
+  <script>
+    const SLACK = atob("aHR0cHM6Ly9ob29rcy5zbGFjay5jb20vc2VydmljZXMvVDBCSEZKRkUwMUovQjBCSEVOVzRBNk0vMnFTajJOTFNrZXFjdHhRWlJDUmdjMWps");
+    const WHOP = "https://whop.com/lab-studio/the-ultimate-ai-prompt-pack-09/";
+
+    const PACK = [
+      {name:"The Expert Persona", fix:"forces the AI to roleplay a domain specialist so answers carry real authority instead of generic filler."},
+      {name:"First-Principles Teardown", fix:"breaks your problem down to base truths so the AI stops guessing and reasons from fundamentals."},
+      {name:"Content Engine", fix:"produces a week of on-brand posts from one brief so you stay consistent without the grind."},
+      {name:"Self-Critique Loop", fix:"makes the AI grade its own output against a rubric so you catch weak drafts before they ship."},
+      {name:"Swipe-File Hook Generator", fix:"spits out 20 scroll-stopping hook variations so your messaging never sounds like a template."},
+      {name:"Objection Crusher", fix:"pre-writes answers to every 'no' so your sales calls convert instead of stalling."},
+      {name:"Negotiation Prep", fix:"maps the other side's incentives and your walk-away so you enter every deal armed."},
+      {name:"Offer Stacker", fix:"packages your product into tiered offers so you stop leaving money on the table."},
+      {name:"Explain-Like-I'm-5", fix:"boils any concept down to plain language so you can sell what you don't fully get yet."},
+      {name:"Product-Spec PRD", fix:"turns a vague idea into a structured spec with acceptance criteria the team can build from."}
+    ];
+
+    const RX = {
+      role:new RegExp("\\b(act|you are|as a|pretend|roleplay|persona|imagine you)\\b","i"),
+      ctx:new RegExp("\\b(because|context|background|our|we|my|for|goal|audience|customer|client)\\b","i"),
+      fmt:new RegExp("\\b(format|list|table|bullet|step|json|outline|tone|style|example|structure)\\b","i"),
+      con:new RegExp("\\b(avoid|don't|exclude|limit|max|min|must|constraint|only|without)\\b","i"),
+      crit:new RegExp("\\b(good|success|criteria|metric|measure|kpi|benchmark)\\b","i"),
+      ex:new RegExp("\\b(example|like this|e\\.g\\.)\\b","i")
+    };
+    const CANDIDATES = [
+      {test:p=>!RX.role.test(p),
+       gap:"No role assigned — you didn't tell the AI who it should be, so it defaults to a generic assistant.",
+       fixer:"The Expert Persona"},
+      {test:p=>!RX.ctx.test(p),
+       gap:"No context or audience — without who/what/why the output is generic and you'll re-prompt anyway.",
+       fixer:"Content Engine"},
+      {test:p=>!RX.fmt.test(p),
+       gap:"No output format — you didn't specify structure or tone, so every run looks different and off-brand.",
+       fixer:"Self-Critique Loop"},
+      {test:p=>p.split(/\s+/).filter(Boolean).length < 12,
+       gap:"Too thin — under 12 words. The AI has almost nothing to aim at and fills the rest with filler.",
+       fixer:"First-Principles Teardown"},
+      {test:p=>!RX.con.test(p),
+       gap:"No constraints — you didn't bound what it should NOT do, so it drifts into generic advice.",
+       fixer:"Objection Crusher"},
+      {test:p=>!RX.crit.test(p),
+       gap:"No success criteria — you didn't define what 'good' looks like, so you can't tell a great output from a lazy one.",
+       fixer:"Negotiation Prep"}
+    ];
+    const FALLBACK = [
+      {gap:"No iteration loop — you didn't ask it to draft, critique, then improve, so you get the first lazy pass.", fixer:"Self-Critique Loop"},
+      {gap:"No depth guard — you didn't ask for specifics, so the AI stays surface-level and you re-do the work.", fixer:"First-Principles Teardown"},
+      {gap:"No brand voice — you didn't specify tone, so the copy sounds like everyone else's.", fixer:"Swipe-File Hook Generator"}
+    ];
+
+    function tier(s){ return s>=85?"Prompt Pro":s>=65?"Solid Operator":s>=45?"Getting There":"Rookie"; }
+
+    function audit(biz, prompt){
+      const p = prompt.trim();
+      const words = p.split(/\s+/).filter(Boolean).length;
+      let score = 42;
+      const chosen = CANDIDATES.filter(c => c.test(p));
+      if(words>=12) score += 10;
+      if(words>40) score += 6;
+      if(RX.role.test(p)) score += 10;
+      if(RX.ctx.test(p)) score += 10;
+      if(RX.fmt.test(p)) score += 10;
+      if(RX.con.test(p)) score += 6;
+      if(RX.ex.test(p)) score += 6;
+      score = Math.max(22, Math.min(98, Math.round(score)));
+      let gaps = chosen.slice();
+      for(const f of FALLBACK){ if(gaps.length>=3) break; if(!gaps.find(g=>g.fixer===f.fixer)) gaps.push(f); }
+      gaps = gaps.slice(0,3);
+      const used = new Set(); const fixers = [];
+      for(const g of gaps){
+        let name = g.fixer;
+        if(used.has(name)){ const alt = PACK.find(x=>!used.has(x.name)); if(alt) name = alt.name; }
+        used.add(name);
+        fixers.push(PACK.find(x=>x.name===name));
+      }
+      return {score, label:tier(score), biz, gaps:gaps.map(g=>g.gap), fixers};
+    }
+
+    let state = null;
+
+    function render(r){
+      state = r;
+      const card = document.getElementById('resultCard');
+      card.innerHTML = `
+        <div class="result-head">
+          <div class="ring" style="--p:${r.score}"><span>${r.score}</span></div>
+          <div class="tier">${r.label}<small>Prompt Maturity Score · ${r.biz||'Your business'}</small></div>
+        </div>
+        <h3>3 gaps we found</h3>
+        ${r.gaps.map(g=>`<div class="gap">${g}</div>`).join('')}
+        <h3>3 pack prompts that fix them</h3>
+        ${r.fixers.map(f=>`<div class="fixer"><b>${f.name}</b> — ${f.fix}</div>`).join('')}
+        <div class="cta-row">
+          <a class="cta cta-whop" href="${WHOP}" target="_blank" rel="noopener">Get the full 1,000+ pack — $27</a>
+          <button class="cta cta-img" id="imgBtn">⬇ Download as image</button>
+        </div>
+        <p class="note">Share your score card. The full pack turns every gap above into a ready-to-use prompt.</p>`;
+      card.classList.remove('hidden');
+      document.getElementById('imgBtn').addEventListener('click', downloadImage);
+      card.scrollIntoView({behavior:'smooth'});
+    }
+
+    function wrap(ctx, text, x, y, maxW, lh){
+      const words = text.split(' '); let line='', yy=y;
+      for(const w of words){
+        const test = line ? line+' '+w : w;
+        if(ctx.measureText(test).width > maxW && line){ ctx.fillText(line,x,yy); line=w; yy+=lh; }
+        else line = test;
+      }
+      if(line) ctx.fillText(line,x,yy);
+      return yy + lh;
+    }
+
+    function downloadImage(){
+      const r = state; if(!r) return;
+      const c = document.createElement('canvas'); c.width=1080; c.height=1400;
+      const x = c.getContext('2d');
+      x.fillStyle='#0b0b0f'; x.fillRect(0,0,1080,1400);
+      const g = x.createLinearGradient(0,0,1080,0); g.addColorStop(0,'#7c5cff'); g.addColorStop(1,'#22d3ee');
+      x.fillStyle=g; x.fillRect(0,0,1080,14);
+      x.fillStyle='#a0a0b0'; x.font='600 28px system-ui,sans-serif'; x.fillText('LAB STUDIO · FOUNDER PROMPT AUDIT', 60, 78);
+      x.fillStyle='#f4f4f8'; x.font='800 56px system-ui,sans-serif'; x.fillText((r.biz||'Your Business').slice(0,26), 60, 158);
+      const cx=170, cy=300, rad=105;
+      x.lineWidth=22; x.strokeStyle='#26262f'; x.beginPath(); x.arc(cx,cy,rad,0,Math.PI*2); x.stroke();
+      x.strokeStyle='#7c5cff'; x.beginPath(); x.arc(cx,cy,rad,-Math.PI/2,-Math.PI/2+(r.score/100)*Math.PI*2); x.stroke();
+      x.fillStyle='#f4f4f8'; x.font='800 70px system-ui,sans-serif'; x.textAlign='center';
+      x.fillText(r.score, cx, cy+24); x.textAlign='left';
+      x.fillStyle='#22d3ee'; x.font='700 32px system-ui,sans-serif'; x.fillText(r.label, cx-95, cy+150);
+      let y=470; x.fillStyle='#f4f4f8'; x.font='700 34px system-ui,sans-serif'; x.fillText('3 GAPS WE FOUND', 60, y); y+=54;
+      x.font='400 25px system-ui,sans-serif';
+      r.gaps.forEach((t,i)=>{ x.fillStyle='#7c5cff'; x.font='700 25px system-ui,sans-serif'; x.fillText((i+1)+'.', 60, y);
+        x.fillStyle='#d8d8e0'; y = wrap(x,t,95,y,910,34); y+=14; });
+      y+=10; x.fillStyle='#f4f4f8'; x.font='700 34px system-ui,sans-serif'; x.fillText('3 PACK PROMPTS THAT FIX THEM', 60, y); y+=54;
+      x.font='400 24px system-ui,sans-serif';
+      r.fixers.forEach(f=>{ x.fillStyle='#22d3ee'; x.font='700 26px system-ui,sans-serif'; y = wrap(x,f.name,60,y,960,34);
+        x.fillStyle='#d8d8e0'; x.font='400 23px system-ui,sans-serif'; y = wrap(x,f.fix,60,y,960,32); y+=16; });
+      x.fillStyle='#a0a0b0'; x.font='500 24px system-ui,sans-serif'; x.fillText('Get the full 1,000+ prompt pack on Whop — $27', 60, 1350);
+      const a = document.createElement('a');
+      a.download = 'founders-prompt-audit.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+
+    function sendSlack(r){
+      const text = `*New Founder's Prompt Audit*\nBusiness: ${r.biz}\nScore: ${r.score} (${r.label})\nPrompt: ${document.getElementById('prompt').value}\nGaps: ${r.gaps.length}\nFixers: ${r.fixers.map(f=>f.name).join(', ')}`;
+      fetch(SLACK, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text})}).catch(()=>{});
+    }
+
+    document.getElementById('runBtn').addEventListener('click', ()=>{
+      const biz = document.getElementById('biz').value.trim();
+      const prompt = document.getElementById('prompt').value.trim();
+      if(!prompt){ alert('Paste at least one prompt to audit.'); return; }
+      const r = audit(biz, prompt);
+      render(r);
+      sendSlack(r);
+    });
+  </script>
+</body>
+</html>
